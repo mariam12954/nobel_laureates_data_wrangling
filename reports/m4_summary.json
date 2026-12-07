@@ -1,0 +1,29 @@
+{
+  "manifest_files": 15,
+  "raw_laureates": 1028,
+  "individuals": 1000,
+  "organizations": 28,
+  "raw_prizes": 1036,
+  "individual_prizes": 1005,
+  "organization_prizes": 31,
+  "rejected_laureates": 0,
+  "rejected_prizes": 0,
+  "population_raw": 266,
+  "population_retained": 217,
+  "population_rejected": 49,
+  "population_missing_cells": 30,
+  "country_mapped": 995,
+  "country_unresolved": 5,
+  "mapping_methods": {
+    "alias": 397,
+    "exact": 598,
+    "missing": 3,
+    "no_wb_equivalent": 2
+  },
+  "m3_hints": 157,
+  "m3_flagged_hints": 48,
+  "age_before": 959,
+  "age_after": 959,
+  "fuzzy_threshold": 0.9,
+  "figure5_status": "PROVISIONAL"
+}

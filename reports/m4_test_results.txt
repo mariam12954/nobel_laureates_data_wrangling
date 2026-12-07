@@ -1,0 +1,6 @@
+........................................................................ [ 85%]
+............                                                             [100%]
+84 passed in 5.61s
+Command: ENABLE_MATPLOTLIB_JUPYTER_SERVER=false PYTHONPATH=src python -m pytest tests -q
+Baseline: 68 original tests passed. Final: 84 passed (16 new M4 tests).
+The environment-only Matplotlib telemetry was disabled to test the pipeline with network calls blocked.

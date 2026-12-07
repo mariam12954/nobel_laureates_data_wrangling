@@ -1,0 +1,6 @@
+laureate_id,laureate,original_country,birth_city,api_current_country,current_country,world_bank_country,world_bank_country_code,matching_method,similarity_score,evidence,review_status,review_reason,m3_hints,suggested_country,suggested_code
+1004,Abdulrazak Gurnah,,,,,,,missing,,No usable current country or unambiguous M3 hint,unresolved,No defensible current country,,,
+1046,James A. Robinson,,,,,,,missing,,No usable current country or unambiguous M3 hint,unresolved,No defensible current country,,,
+1052,John M. Martinis,,,,,,,missing,,No usable current country or unambiguous M3 hint,unresolved,No defensible current country,,,
+631,Saint-John Perse,"Guadeloupe, France",Pointe-à-Pitre,"Guadeloupe, France","Guadeloupe, France",,,no_wb_equivalent,,Nobel API birth.place.countryNow.en,unresolved,No corresponding economy in supplied World Bank snapshot; no proxy used,,,
+265,Yuan T. Lee,Taiwan,Hsinchu,Taiwan,Taiwan,,,no_wb_equivalent,,Nobel API birth.place.countryNow.en,unresolved,No corresponding economy in supplied World Bank snapshot; no proxy used,,,
