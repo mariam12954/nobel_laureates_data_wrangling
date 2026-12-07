@@ -1,0 +1,84 @@
+country,laureates_min,laureates_max,prizes,prizes_stated,is_range,has_footnote,note_ids,raw_count_text
+United States,426,426,429,True,False,True,1,426 (429)[Note 1]
+United Kingdom,143,143,144,True,False,True,2,143 (144)[Note 2]
+Germany,116,116,116,False,False,False,,116
+France,78,78,79,True,False,True,3,78 (79)[Note 3]
+Japan,34,34,34,False,False,False,,34
+Sweden,34,34,34,False,False,False,,34
+Russia / USSR,30,30,30,False,False,False,,30
+Canada,30,30,30,False,False,False,,30
+Switzerland,27,27,27,False,False,False,,27
+Austria,25,25,25,False,False,False,,25
+Netherlands,22,22,22,False,False,False,,22
+Italy,21,21,21,False,False,False,,21
+Poland,19,19,20,True,False,True,3,19 (20)[Note 3]
+Hungary,16,16,16,False,False,False,,16
+Australia,15,15,15,False,False,False,,15
+Israel,14,14,14,False,False,False,,14
+Denmark,14,14,14,False,False,False,,14
+Norway,14,14,14,False,False,False,,14
+India,13,13,13,False,False,False,,13
+Belgium,12,12,12,False,False,False,,12
+South Africa,12,12,12,False,False,False,,12
+Ireland,11,11,11,False,False,False,,11
+Spain,8,8,8,False,False,False,,8
+Ukraine,7,7,7,False,False,False,,7
+Belarus,6,6,6,False,False,False,,6
+Czechia,6,6,6,False,False,False,,6
+Egypt,6,6,6,False,False,False,,6
+Taiwan,1,6,,False,True,True,4,1–6[Note 4]
+Argentina,5,5,5,False,False,False,,5
+Finland,5,5,5,False,False,False,,5
+Romania,4,4,4,False,False,False,,4
+China,3,3,3,False,False,False,,3
+Iceland,3,3,3,False,False,False,,3
+Lithuania,3,3,3,False,False,False,,3
+Mexico,3,3,3,False,False,False,,3
+New Zealand,3,3,3,False,False,False,,3
+South Korea,3,3,3,False,False,False,,3
+Turkey,3,3,3,False,False,False,,3
+Algeria,2,2,2,False,False,False,,2
+Chile,2,2,2,False,False,False,,2
+Colombia,2,2,2,False,False,False,,2
+East Timor,2,2,2,False,False,False,,2
+Iran,2,2,2,False,False,False,,2
+Greece,2,2,2,False,False,False,,2
+Guatemala,2,2,2,False,False,False,,2
+Liberia,2,2,2,False,False,False,,2
+Luxembourg,2,2,2,False,False,False,,2
+Pakistan,2,2,2,False,False,False,,2
+Portugal,2,2,2,False,False,False,,2
+Saint Lucia,2,2,2,False,False,False,,2
+Tunisia,2,2,2,False,False,False,,2
+Venezuela,2,2,2,False,False,False,,2
+Azerbaijan,1,1,1,False,False,False,,1
+Bangladesh,1,1,1,False,False,False,,1
+Brazil,1,1,1,False,False,False,,1
+Bulgaria,1,1,1,False,False,False,,1
+Costa Rica,1,1,1,False,False,False,,1
+Democratic Republic of the Congo,1,1,1,False,False,False,,1
+Cyprus,1,1,1,False,False,False,,1
+Ethiopia,1,1,1,False,False,False,,1
+Faroe Islands,1,1,1,False,False,False,,1
+Ghana,1,1,1,False,False,False,,1
+Hong Kong,1,1,1,False,False,False,,1
+Iraq,1,1,1,False,False,False,,1
+Jordan,1,1,1,False,False,False,,1
+Kenya,1,1,1,False,False,False,,1
+Latvia,1,1,1,False,False,False,,1
+Lebanon,1,1,1,False,False,False,,1
+North Macedonia,1,1,1,False,False,False,,1
+Morocco,1,1,1,False,False,False,,1
+Myanmar,1,1,1,False,False,False,,1
+Nigeria,1,1,1,False,False,False,,1
+Palestine,1,1,1,False,False,False,,1
+Peru,1,1,1,False,False,False,,1
+Philippines,1,1,1,False,False,False,,1
+Saudi Arabia,1,1,1,False,False,False,,1
+Tanzania,1,1,1,False,False,False,,1
+Tibet,1,1,1,False,False,False,,1
+Trinidad and Tobago,1,1,1,False,False,False,,1
+Vietnam,1,1,1,False,False,False,,1
+Yemen,1,1,1,False,False,False,,1
+Yugoslavia,1,1,1,False,False,False,,1
+Zimbabwe,1,1,1,False,False,False,,1
