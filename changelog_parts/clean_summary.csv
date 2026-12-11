@@ -1,0 +1,16 @@
+stage,step,column,rule,rows_affected,before_example,after_example,granularity
+clean,classification,entity_type,Separate organizations without deleting prizes,28,mixed,organization,laureate
+clean,deduplication,id,Archive repeated/invalid laureate identity,0,,,laureate
+clean,deduplication,laureate_id+award_year+category,Archive duplicate or invalid prize key,0,,,prize
+clean,population,Country Code,Exclude aggregates/non-economies or review missing metadata,49,Africa Eastern and Southern,regional_or_income_aggregate,population wide row
+clean,country_mapping,birth_country_now,alias,397,USA,United States,laureate
+clean,country_mapping,birth_country_now,exact,598,Denmark,Denmark,laureate
+clean,country_mapping,birth_country_now,missing,3,,unresolved,laureate
+clean,country_mapping,birth_country_now,no_wb_equivalent,2,"Guadeloupe, France",unresolved,laureate
+clean,missing_policy,gender,Keep unknown as null/empty; no fabricated value,0,,,individual prize
+clean,missing_policy,birth_date,Keep unknown as null/empty; no fabricated value,0,,,individual prize
+clean,missing_policy,death_date,Keep unknown as null/empty; no fabricated value,304,missing,retained missing,individual prize
+clean,missing_policy,birth_country,Keep unknown as null/empty; no fabricated value,3,missing,retained missing,individual prize
+clean,missing_policy,birth_country_now,Keep unknown as null/empty; no fabricated value,3,missing,retained missing,individual prize
+clean,missing_policy,world_bank_country_code,Keep unknown as null/empty; no fabricated value,5,missing,retained missing,individual prize
+clean,missing_policy,population,Retain missing year cells; never fill zero,30,missing,retained missing,population country-year cell

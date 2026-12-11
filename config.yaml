@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# All relative paths are resolved against the folder that contains this file.
+# ---------------------------------------------------------------------------
+team_id: "931250571"                                  
+
+twist: {param: "CHANGE_ME", value: "CHANGE_ME"}  
+
+team:                    
+  M1: {name: "abdelrahman", role: "Files & Profiling Lead"}
+  M2: {name: "rawan", role: "API & Integration Lead"}
+  M3: {name: "mayada", role: "Scraping & Text Lead"}
+  M4: {name: "walaa", role: "Cleaning Lead"}
+  M5: {name: "menna", role: "Dates & Transformation Lead"}
+  M6: {name: "mariam", role: "Validation & Publishing Lead"}
+
+
+contact_email: "tarekmariam129129@gmail.com"
+
+offline: true         
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  rejected: data/rejected
+  final: data/final
+  reports: reports
+  figures: reports/figures
+  manifest: data/raw/MANIFEST.csv
+  log: logs/pipeline.log
+  readme: README.md
+
+sources:
+  nobel_api: https://api.nobelprize.org/2.1/laureates
+  wikipedia: https://en.wikipedia.org/wiki/List_of_Nobel_laureates_by_country
+  worldbank: https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv
+
+http:
+  timeout_s: 30
+  retries: 3
+  backoff_s: 2          
+  min_wait_s: 1         
+
+api:
+  page_size: 100        
+  sample_mode: false    
+  sample_size: 10
+  max_pages: 50        
+
+cleaning:
+  fuzzy_threshold: 0.90  
+
+population:
+
+  reference_policy: latest_common_year
+  reference_year: null  
+  per: 10000000          
+
+validation:              
+  min_award_year: 1901
+  max_award_year: 2026
+  min_age_exclusive: 0   
+  max_age: 120
+  allowed_prize_shares: ["1", "1/2", "1/3", "1/4"]
+  categories: ["Chemistry", "Economic Sciences", "Literature", "Peace", "Physics", "Physiology or Medicine"]
+
+logging:
+  level: INFO

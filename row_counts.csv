@@ -1,4 +1,8 @@
-source,raw_rows,rejected_rows,final_rows,reconciles
-nobel_api,1036,31,1005,True
-wikipedia,84,1,83,True
-worldbank,266,48,218,True
+source,unit,raw_rows,retained_rows,retained_separately_rows,rejected_rows,reconciled,notes
+nobel_api,laureate records,1028,1000,28,0,True,"organizations preserved in organizations_m4.jsonl, not deleted"
+nobel_api,prize rows,1036,1005,31,0,True,31 organization prize rows are retained separately; 0 rejected
+wikipedia,country table rows,84,83,0,1,True,rejected = empty spacer row (see data/rejected/wiki_country_rows_rejected.csv)
+worldbank_population,country rows (wide),266,217,0,49,True,rejected = regional/income aggregates + INX (not an economy)
+worldbank_population,country-year cells,17556,14322,0,3234,True,retained cells include 30 empty population cells kept as missing (never 0)
+worldbank_country_metadata,country metadata records,265,265,0,0,True,"lookup table (Region empty = aggregate); count is CSV records, not text lines"
+integrated_dataset,prize rows,1005,1005,0,0,True,individual prize rows -> laureates_dataset.csv; rows without population are kept and flagged

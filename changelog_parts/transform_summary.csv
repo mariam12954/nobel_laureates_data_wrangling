@@ -1,0 +1,17 @@
+stage,step,column,rule,rows_affected,before_example,after_example,granularity
+transform,m5_transform,nobelPrizes,Unpack nested laureate JSON: one row per prize (json_normalize + explode),5,1 laureate record (2 prizes),2 prize rows,laureate -> prize row
+transform,m5_transform,Country wide -> long,Reshape World Bank file: one column per year -> one row per country and year (nulls kept),1,217 country rows x 66 year columns,14322 country-year rows,population table
+transform,m5_dates,birth_date,"Birth known only by year ('YYYY-00-00'): date = YYYY-01-01, birth_date_precision = year",23,1948-00-00,1948-01-01 (precision=year),individual prize
+transform,m5_dates,birth_date,"Birth known by year and month only ('YYYY-MM-00'): date = first of month, precision = month",0,,,individual prize
+transform,m5_dates,birth_date,"Invalid birth date (0000-00-00, bad format, impossible day): NaT, logged, never guessed",0,,,individual prize
+transform,m5_dates,birth_date,Birth date missing: kept missing (no fabrication),0,,,individual prize
+transform,m5_dates,death_date,"Invalid death date: NaT, logged",0,,,individual prize
+transform,m5_dates,death_date,"Death known only by year: date = YYYY-01-01, precision = year",0,,,individual prize
+transform,m5_dates,death_date,Death date before birth date: flagged only,0,,,individual prize
+transform,m5_dates,award_date,dateAwarded in the calendar year after awardYear (reserved/delayed prize): kept as given,44,1922-11-09 (awardYear 1921),kept as given,individual prize
+transform,m5_dates,award_date,"dateAwarded year differs from awardYear by other than 0/+1: rejected, award YEAR used (precision = year)",3,2011-10-10 (awardYear 2022),2022-01-01 (precision=year),individual prize
+transform,m5_dates,award_date,dateAwarded missing: award YEAR used (precision = year),0,,,individual prize
+transform,m5_dates,award_date,dateAwarded invalid: award YEAR used (precision = year),0,,,individual prize
+transform,m5_dates,age_at_award,Age = year difference when a date is only known by year; age_precision = approx_year_diff,26,1948-00-00 -> 2021-10-07,73 (year difference),individual prize
+transform,m5_dates,age_at_award,Age missing: birth or award date unusable,0,,,individual prize
+transform,m5_dates,age_at_award,Age <= 0: set to missing,0,,,individual prize

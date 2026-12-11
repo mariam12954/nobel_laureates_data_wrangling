@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": 14,
+  "failed": 0,
+  "dataset_sha256": "6f3e03f59fbfb1975af881c0b07ce9e37415d5ccda9a30aa03b4344aa78ea561",
+  "rows": 1005,
+  "columns": 48,
+  "twist": "NOT SET (placeholder in config.yaml)",
+  "counts": {
+    "raw_prize_rows": 1036,
+    "final_rows": 1005,
+    "organization_rows": 31,
+    "rejected_prize_rows": 0,
+    "raw_population_rows": 266,
+    "retained_population_rows": 217,
+    "rejected_population_rows": 49
+  }
+}

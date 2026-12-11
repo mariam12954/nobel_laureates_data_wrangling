@@ -1,0 +1,32 @@
+stage,step,column,rule,rows_affected,before_example,after_example,granularity
+clean,classification,entity_type,Separate organizations without deleting prizes,28,mixed,organization,laureate
+clean,deduplication,id,Archive repeated/invalid laureate identity,0,,,laureate
+clean,deduplication,laureate_id+award_year+category,Archive duplicate or invalid prize key,0,,,prize
+clean,population,Country Code,Exclude aggregates/non-economies or review missing metadata,49,Africa Eastern and Southern,regional_or_income_aggregate,population wide row
+clean,country_mapping,birth_country_now,alias,397,USA,United States,laureate
+clean,country_mapping,birth_country_now,exact,598,Denmark,Denmark,laureate
+clean,country_mapping,birth_country_now,missing,3,,unresolved,laureate
+clean,country_mapping,birth_country_now,no_wb_equivalent,2,"Guadeloupe, France",unresolved,laureate
+clean,missing_policy,gender,Keep unknown as null/empty; no fabricated value,0,,,individual prize
+clean,missing_policy,birth_date,Keep unknown as null/empty; no fabricated value,0,,,individual prize
+clean,missing_policy,death_date,Keep unknown as null/empty; no fabricated value,304,missing,retained missing,individual prize
+clean,missing_policy,birth_country,Keep unknown as null/empty; no fabricated value,3,missing,retained missing,individual prize
+clean,missing_policy,birth_country_now,Keep unknown as null/empty; no fabricated value,3,missing,retained missing,individual prize
+clean,missing_policy,world_bank_country_code,Keep unknown as null/empty; no fabricated value,5,missing,retained missing,individual prize
+clean,missing_policy,population,Retain missing year cells; never fill zero,30,missing,retained missing,population country-year cell
+transform,m5_transform,nobelPrizes,Unpack nested laureate JSON: one row per prize (json_normalize + explode),5,1 laureate record (2 prizes),2 prize rows,laureate -> prize row
+transform,m5_transform,Country wide -> long,Reshape World Bank file: one column per year -> one row per country and year (nulls kept),1,217 country rows x 66 year columns,14322 country-year rows,population table
+transform,m5_dates,birth_date,"Birth known only by year ('YYYY-00-00'): date = YYYY-01-01, birth_date_precision = year",23,1948-00-00,1948-01-01 (precision=year),individual prize
+transform,m5_dates,birth_date,"Birth known by year and month only ('YYYY-MM-00'): date = first of month, precision = month",0,,,individual prize
+transform,m5_dates,birth_date,"Invalid birth date (0000-00-00, bad format, impossible day): NaT, logged, never guessed",0,,,individual prize
+transform,m5_dates,birth_date,Birth date missing: kept missing (no fabrication),0,,,individual prize
+transform,m5_dates,death_date,"Invalid death date: NaT, logged",0,,,individual prize
+transform,m5_dates,death_date,"Death known only by year: date = YYYY-01-01, precision = year",0,,,individual prize
+transform,m5_dates,death_date,Death date before birth date: flagged only,0,,,individual prize
+transform,m5_dates,award_date,dateAwarded in the calendar year after awardYear (reserved/delayed prize): kept as given,44,1922-11-09 (awardYear 1921),kept as given,individual prize
+transform,m5_dates,award_date,"dateAwarded year differs from awardYear by other than 0/+1: rejected, award YEAR used (precision = year)",3,2011-10-10 (awardYear 2022),2022-01-01 (precision=year),individual prize
+transform,m5_dates,award_date,dateAwarded missing: award YEAR used (precision = year),0,,,individual prize
+transform,m5_dates,award_date,dateAwarded invalid: award YEAR used (precision = year),0,,,individual prize
+transform,m5_dates,age_at_award,Age = year difference when a date is only known by year; age_precision = approx_year_diff,26,1948-00-00 -> 2021-10-07,73 (year difference),individual prize
+transform,m5_dates,age_at_award,Age missing: birth or award date unusable,0,,,individual prize
+transform,m5_dates,age_at_award,Age <= 0: set to missing,0,,,individual prize
